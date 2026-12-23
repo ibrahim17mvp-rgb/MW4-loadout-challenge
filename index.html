@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generate a random gaming loadout and try to win your next match.">
+<title>MW4 Loadout Challenge</title>
+<style>
+body {
+  background: #101114;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+h1 { color: #ff4040; }
+.card {
+  background: #202228;
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 450px;
+  margin: 25px auto;
+}
+button {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 18px 30px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#weapon {
+  font-size: 30px;
+  color: #ff4040;
+}
+#attachments {
+  line-height: 2;
+}
+footer {
+  color: #aaaaaa;
+  font-size: 12px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<h1>MW4 LOADOUT CHALLENGE</h1>
+<p>Random loadout. One mission. Win your game.</p>
+
+<div class="card">
+<h2>YOUR WEAPON</h2>
+<p id="weapon">Ready to spin?</p>
+<div id="attachments"></div>
+<p id="challenge"></p>
+<button onclick="spin()">SPIN LOADOUT</button>
+<p id="counter">Spins: 0</p>
+</div>
+
+<footer>
+Created by YourGamingName<br>
+Unofficial fan-made project.<br>
+Not affiliated with Activision.<br>
+Prototype with sample loadout data.
+</footer>
+
+<script>
+const weapons = [
+  "Axion",
+  "ISO Nightshade"
+];
+
+const attachments = [
+  ["Muzzle: Silencer", "Muzzle: Compensator"],
+  ["Barrel: Long Barrel", "Barrel: Short Barrel"],
+  ["Optic: Red Dot", "Optic: Holographic"],
+  ["Underbarrel: Angled Grip", "Underbarrel: Vertical Grip"],
+  ["Rear Grip: Tactical Grip", "Rear Grip: Lightweight Grip"]
+];
+
+let spins = 0;
+
+function random(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function spin() {
+  document.getElementById("weapon").textContent = random(weapons);
+  document.getElementById("attachments").innerHTML =
+    attachments.map(group => random(group)).join("<br>");
+  document.getElementById("challenge").textContent =
+    "Challenge: Win a match with this loadout!";
+  spins++;
+  document.getElementById("counter").textContent =
+    "Spins: " + spins;
+}
+</script>
+
+</body>
+</html>
